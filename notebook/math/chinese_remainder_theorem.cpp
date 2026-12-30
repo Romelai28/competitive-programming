@@ -1,16 +1,32 @@
-// Encuentra un x tal que para cada i : x es congruente con A_i mod M_i
-// Devuelve {x, lcm}, donde x es la solucion con modulo lcm (lcm = LCM(M_0, M_1, ...)). Dado un k : x + k*lcm es solucion tambien.
-// Si la solucion no existe o la entrada no es valida devuelve {-1, -1}
-// Agregar Extended Euclides.
-pii crt(vector<int> A, vector<int> M) {
-	int n = A.size(), ans = A[0], lcm = M[0];
-	for (int i = 1; i < n; i++) {
-		int d = euclid(lcm, M[i]);
-		if ((A[i] - ans) % d) return {-1, -1};
-		int mod = lcm / d * M[i];
-		ans = (ans + x * (A[i] - ans) / d % (M[i] / d) * lcm) % mod;
-		if (ans < 0) ans += mod;
-		lcm = mod;
+using tint = __int128;
+struct dxy{tint d, x, y; };
+
+dxy mcde(tint a, tint b){
+	dxy r, t;
+	if (b == 0){
+		r.d = a;
+		r.x = 1;
+		r.y = 0;
+	} else {
+		t = mcde(b, a%b);
+		r.d = t.d;
+		r.x = t.y;
+		r.y = t.x - a/b*t.y;
 	}
-	return {ans, lcm};
+	
+	return r;
+}
+
+#define modq(x) (((x)%q + q) % q)
+tint tcr(vector<tint> &r, vector<tint> &m){
+	tint p = 0, q = 1;
+	forn(i, SIZE(r)){
+		p = modq(p-r[i]);
+		dxy w = mcde(m[i], q);
+		if (p % w.d) return -1;
+		q = q/w.d*m[i];
+		p = modq(r[i] + m[i] * p / w.d * w.x);
+	}
+	
+	return p;
 }
