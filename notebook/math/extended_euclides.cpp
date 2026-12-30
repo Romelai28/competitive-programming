@@ -1,11 +1,11 @@
-// El algoritmo de Euclides extendido retorna el gcd(a, b) y calcula los coeficientes enteros X y Y que satisfacen la ecuacion: a*X + b*Y = gcd(a, b).
-int x, y;
-// O(log(max(a, b)))
-int euclid(int a, int b) {
-	if (b == 0) { x = 1; y = 0; return a; }
-	int d = euclid(b, a%b);
-	int aux = x;
-	x = y;
-	y = aux - a/b*y;
-	return d;
+struct Info{ ll x, y, g; };
+ 
+Info exgcd(ll a, ll b){
+	if (a == 0) return { 0, 1, b};
+	auto [k1, k2, g] = exgcd(b%a, a);
+	return {k2-k1*(b/a), k1, g};
 }
+
+auto [c_inv, y, _] = exgcd(c, mod);
+assert(_ == 1); // Inverso es unico
+
